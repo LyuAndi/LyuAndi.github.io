@@ -1,0 +1,20 @@
+.footer
+  .p 
+    span © #{theme.copyright} 
+    i.fa.fa-star
+    span  #{theme.author}
+
+  .by_farbox
+    span Powered by 
+    a(href="https://hexo.io/zh-cn/", target="_blank") Hexo 
+    span  & 
+    a(href="https://github.com/mrcore/hexo-theme-Anatole-Core", target="_blank") Anatole-Core  
+  if theme.beian || theme.gongan
+    .beian
+      if theme.beian
+        a(href="https://beian.miit.gov.cn/", target="_blank") #{theme.beian}
+      if theme.beian && theme.gongan
+        span(style="height:10px;margin-left: 10px;") |
+      if theme.gongan
+        img(src=url_for('images/gongan.png'), style="height:10px;margin-left: 10px;position: relative;top: 1px;")
+        span(style="margin-left: 2px;") #{theme.gongan}

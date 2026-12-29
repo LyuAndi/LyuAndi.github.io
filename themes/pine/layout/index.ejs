@@ -1,0 +1,23 @@
+<section class="feed wrap">
+  <div class="section-title">
+    <h2>最新文章</h2>
+    <a href="<%- url_for(config.archive_dir + '/') %>">全部归档 <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+  </div>
+  <% page.posts.each(function(post){ %>
+    <article>
+      <a class="story" href="<%- url_for(post.path) %>">
+        <% if (post.cover) { %><img class="cover" src="<%= url_for(post.cover) %>" alt="" width="540" height="323"><% } %>
+        <div class="summary">
+          <div class="meta">
+            <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY 年 M 月 D 日') %></time>
+            <% if (post.categories.length) { %><span><%= post.categories.last().name %></span><% } %>
+          </div>
+          <h3><%= post.title || '无题' %></h3>
+          <p><%= post.description || truncate(strip_html(post.excerpt || post.content).trim(), {length: 98, omission:'…'}) %></p>
+          <span class="read">阅读全文 <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </article>
+  <% }) %>
+  <%- partial('_pages') %>
+</section>

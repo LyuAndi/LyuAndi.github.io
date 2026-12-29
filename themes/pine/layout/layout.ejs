@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="<%= page.description || config.description || config.title %>">
+  <title><%= [page.title || (is_archive() ? '归档' : page.tag || page.category), config.title].filter(Boolean).join(' · ') %></title>
+  <link rel="icon" href="<%- url_for('/images/pine.svg') %>" type="image/svg+xml">
+  <link rel="stylesheet" href="<%- url_for('/style.css') %>">
+  <script>try { if (localStorage.getItem('pine-dark') === '1') document.documentElement.classList.add('dark') } catch {}</script>
+</head>
+<body>
+  <header class="mast<%= is_home() ? ' home' : '' %>">
+    <nav class="bar wide" aria-label="主导航">
+      <a class="wordmark" href="<%- url_for('/') %>"><img src="<%- url_for('/images/pine.svg') %>" alt="" width="39" height="39"><span><%= theme.wordmark || config.title %></span></a>
+      <a class="navlink" href="<%- url_for('/') %>" <%- is_home() ? 'aria-current="page"' : '' %>>首页</a>
+      <a class="navlink" href="<%- url_for(config.archive_dir + '/') %>" <%- is_archive() ? 'aria-current="page"' : '' %>>归档</a>
+      <button type="button" id="search-open" aria-label="搜索文章" title="搜索文章">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      <button type="button" id="mode" aria-label="夜间模式" title="切换明暗模式">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 14A9.2 9.2 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
+    </nav>
+    <% if (is_home()) { %>
+      <div class="intro wide">
+        <h1><%= config.title %></h1>
+        <p><%= config.subtitle %></p>
+      </div>
+    <% } %>
+  </header>
+  <main><%- body %></main>
+  <footer><div class="wrap"><span>© <%= date(new Date(), 'YYYY') %> <%= config.author || config.title %></span><span>由 <a href="https://hexo.io/zh-cn/" target="_blank" rel="noopener">Hexo</a> 驱动</span></div></footer>
+  <dialog aria-label="搜索文章" id="search">
+    <div class="searchbar">
+      <input type="search" id="query" aria-label="搜索文章标题" placeholder="搜索文章标题…" autofocus>
+      <button type="button" id="close" aria-label="关闭搜索"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div id="results">
+      <% site.posts.sort('date', -1).each(function(post){ %>
+        <a href="<%- url_for(post.path) %>"><%= post.title || '无题' %></a>
+      <% }) %>
+      <p hidden>没有找到匹配的文章</p>
+    </div>
+  </dialog>
+  <script src="<%- url_for('/pine.js') %>"></script>
+</body>
+</html>

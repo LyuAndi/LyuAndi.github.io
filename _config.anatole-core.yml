@@ -1,0 +1,14 @@
+# 这些设置优先于 themes/anatole-core/_config.yml，保留主题原始配置以便更新。
+author: Andi Lü
+keywords: Andi Lü,个人博客,Hexo
+description: I am a high school student with a strong interest in artificial intelligence, computer science, cognitive science, and philosophy.
+copyright: '2026'
+beian: ''
+gongan: ''
+github: ''
+mail: ''
+QQ: ''
+zhihu: ''
+valine:
+  enable: false
+baidu_tongji: false

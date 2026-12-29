@@ -1,0 +1,14 @@
+<article class="narrow post">
+  <h1><%= page.title || '无题' %></h1>
+  <% if (is_post()) { %>
+    <div class="meta">
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY 年 M 月 D 日') %></time>
+      <% if (page.categories && page.categories.length) { %>
+        <a href="<%- url_for(page.categories.last().path) %>"><%= page.categories.last().name %></a>
+      <% } %>
+    </div>
+  <% } %>
+  <div class="prose"><%- page.content %></div>
+  <% if (page.tags && page.tags.length) { %><div class="tags"><%- list_tags(page.tags, {style:'none', show_count:false, separator:'　'}) %></div><% } %>
+  <a class="back" href="<%- url_for('/') %>">← 返回首页</a>
+</article>
